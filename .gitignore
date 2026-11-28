@@ -1,0 +1,31 @@
+# Dépendances
+vendor/
+node_modules/
+
+# Environnement (seuls les .env.example sont versionnés)
+.env
+.env.*
+!.env.example
+
+# Builds et caches
+dist/
+frontend/dist/
+backend/public/build/
+backend/public/hot
+.phpunit.cache/
+.phpunit.result.cache
+
+# Bases locales
+*.sqlite
+*.sqlite-journal
+database.sqlite
+
+# Logs
+*.log
+npm-debug.log*
+
+# Éditeurs / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

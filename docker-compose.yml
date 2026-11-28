@@ -1,0 +1,52 @@
+# BriefLab – PostgreSQL (pgvector) + API Laravel + worker de queue.
+# Le front React se lance à part : cd frontend && npm run dev
+
+x-laravel: &laravel
+  build:
+    context: ./backend
+  image: brieflab-api
+  volumes:
+    - ./backend:/var/www/html
+    - ./corpus:/var/www/corpus:ro
+  environment:
+    DB_CONNECTION: pgsql
+    DB_HOST: db
+    DB_PORT: 5432
+    DB_DATABASE: brieflab
+    DB_USERNAME: brieflab
+    DB_PASSWORD: secret
+  depends_on:
+    db:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: brieflab
+      POSTGRES_USER: brieflab
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brieflab -d brieflab"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    <<: *laravel
+    command: php artisan serve --host=0.0.0.0 --port=8000
+    ports:
+      - "8000:8000"
+
+  queue:
+    <<: *laravel
+    command: php artisan queue:work --tries=3
+
+volumes:
+  db-data:
