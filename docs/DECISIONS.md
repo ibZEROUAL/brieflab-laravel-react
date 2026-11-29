@@ -3,24 +3,24 @@
 > À compléter par le candidat : explique et justifie tes choix.
 
 ## Découpage (chunking)
-
-_À compléter._
+J'ai choisi de découper les documents par sections, paragraphes, phrases et mots pour garder le contexte (Structure-aware Chunking).
+La taille maximale est de 500 tokens estimés, avec un overlap adaptatif de 80 tokens maximum.
+Ces valeurs sont configurables dans le fichier .env. Le découpage est réalisé en PHP sans appel à une IA.
 
 ## Modèle d'embeddings et dimensions
-
-_À compléter._
+J'ai choisi gemini-embedding-001 avec 768 dimensions pour avoir un bon compromis entre la qualité de recherche et la taille de stockage.
+Le même modèle et le même nombre de dimensions seront utilisés pour les documents et les questions.
 
 ## Stockage vectoriel et index
 
 _À compléter._
 
 ## Paramètres de recherche (k, seuil)
-
-_À compléter._
+Pour commencer, j'ai choisi un Top K de 5 et similarity_threshold de 0.7. Ces valeurs peuvent etre modifier après les tests.
 
 ## Modèle de langage et fournisseur
 
-_À compléter._
+_J'ai choisi Gemini(free tier)
 
 ## Prompt système (versions)
 
@@ -35,5 +35,5 @@ _À compléter._
 _À compléter._
 
 ## Limites connues
-
-_À compléter._
+L'estimation du nombre de tokens repose sur une approximation de 4 caractères par token.
+L'overlap peut couper des mots et contenir des fragments de mots sans sens ou des symboles isolés.
