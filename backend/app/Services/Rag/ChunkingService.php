@@ -20,7 +20,7 @@ class ChunkingService
 
 // these functions used for Structure-aware Chunking
 
-    private function estimateTokens(string $text): int
+    public function estimateTokens(string $text): int
     {
         $input_size = mb_strlen($text, 'UTF-8');
 

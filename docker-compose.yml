@@ -31,6 +31,8 @@ services:
       - "5432:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
+      - vendor-data:/var/www/html/vendor
+      - ./corpus:/var/www/corpus:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U brieflab -d brieflab"]
       interval: 5s
@@ -50,3 +52,5 @@ services:
 
 volumes:
   db-data:
+  vendor-data:
+

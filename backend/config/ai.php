@@ -21,6 +21,12 @@ return [
     'default_for_reranking' => 'cohere',
     'default_for_classification' => 'typesafe',
 
+    'models' => [
+        'embedding' => env('AI_EMBEDDING_MODEL', 'gemini-embedding-001'),
+        'embedding_dimensions' => (int) env('AI_EMBEDDING_DIMENSIONS', 768),
+    ],
+
+
     /*
     |--------------------------------------------------------------------------
     | Caching

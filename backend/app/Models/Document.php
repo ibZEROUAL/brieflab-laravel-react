@@ -11,9 +11,15 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Document pédagogique (référentiel, fiche sprint, brief, guide…) au format markdown.
+ */
+/**
+ * @property int $id
+ * @property string $content
+ * @property string $title
  */
 #[Fillable(['title', 'type', 'source', 'content', 'index_status', 'indexed_at'])]
 class Document extends Model
@@ -46,6 +52,11 @@ class Document extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function chunks(): HasMany
+    {
+        return $this->hasMany(DocumentChunk::class);
     }
 
     /**
