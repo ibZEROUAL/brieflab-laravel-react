@@ -40,10 +40,7 @@ class IndexDocumentJob implements ShouldQueue
      * @throws FailoverableException
      * @throws \Throwable
      */
-    public function handle(
-        ChunkingService $chunkingService,
-        EmbeddingService $embeddingService
-    ): void
+    public function handle(ChunkingService $chunkingService,EmbeddingService $embeddingService): void
     {
         $document = Document::query()->findOrFail($this->documentId);
 
@@ -83,6 +80,6 @@ class IndexDocumentJob implements ShouldQueue
         if ($document) $document->update([
             'index_status'=> IndexStatus::Failed
         ]);
-        
+
     }
 }
